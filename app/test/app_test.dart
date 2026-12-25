@@ -111,6 +111,7 @@ void main() {
   group('sharing', () {
     testWidgets('photos shared from another app go to the chosen pairs', (tester) async {
       final server = FakeServer()..pairs = [pairJson(1, 'Crete'), pairJson(2, 'Family', handoff: true)];
+      server.on['GET /links/2/waiting'] = (_) => FakeServer.json([itemJson(200, 2, google: 'manual')]);
       final t = await pumpApp(tester, server: server);
       final photo = FakePhoto('IMG_1.jpg');
       t.photos.shared.add([photo]);
@@ -176,8 +177,10 @@ void main() {
     for (final t in ['MIT', 'Nikos Koukis', 'bergercookie/share-gphotos-immich']) {
       expect(find.text(t), findsOneWidget);
     }
+    await tester.ensureVisible(find.text('Check latest version'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Check latest version'));
     await tester.pumpAndSettle();
-    expect(server.requests.last.url.path, '/api/v1/updates');
+    expect(find.text('This is a development build, so it cannot be compared.'), findsOneWidget);
   });
 }

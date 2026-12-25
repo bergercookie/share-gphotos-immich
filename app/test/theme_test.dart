@@ -1,11 +1,10 @@
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:twofold/theme/theme.dart';
 import 'package:twofold/ui/icons.dart';
-import 'package:material_ui/material_ui.dart';
 
 double contrast(Color a, Color b) {
   final x = a.computeLuminance(), y = b.computeLuminance();
@@ -50,7 +49,6 @@ void main() {
           for (final (i, line) in f.readAsLinesSync().indexed)
             if (literal.hasMatch(line)) '${f.path}:${i + 1} ${line.trim()}',
     ];
-    // The status bar sits above the app's own surfaces and has no colour.
     expect(found, isEmpty);
   });
 
