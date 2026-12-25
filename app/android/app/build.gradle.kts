@@ -76,8 +76,8 @@ kotlin {
 
 dependencies {
     implementation("androidx.activity:activity-ktx:1.11.0")
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("com.google.android.gms:play-services-auth:21.6.0")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
 }
 
 flutter {
