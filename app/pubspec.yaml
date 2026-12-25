@@ -1,0 +1,50 @@
+name: share_gphotos_immich
+description: "Share photos to Immich and Google Photos at once."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  go_router: ^18.2.1
+  http: ^1.7.0
+  http_parser: ^4.1.2
+  material_ui: ^1.1.0
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: false
+  assets:
+    - assets/fonts/sofiasansextracondensed-OFL.txt
+    - assets/fonts/commissioner-OFL.txt
+    - assets/fonts/notoemoji-OFL.txt
+  fonts:
+    - family: Sofia Sans Extra Condensed
+      fonts:
+        - asset: assets/fonts/SofiaSansExtraCondensed-ExtraBold.ttf
+          weight: 800
+    - family: Commissioner
+      fonts:
+        - asset: assets/fonts/Commissioner-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Commissioner-SemiBold.ttf
+          weight: 600
+    - family: Noto Emoji
+      fonts:
+        - asset: assets/fonts/NotoEmoji-Medium.ttf
+    # The web engine downloads Roboto from Google unless a family of that name
+    # is bundled, so give it one.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Commissioner-Regular.ttf

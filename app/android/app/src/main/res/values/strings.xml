@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_target">Immich and Google Photos</string>
+    <string name="uploads">Uploads</string>
+    <plurals name="uploading">
+        <item quantity="one">Sending %d photo</item>
+        <item quantity="other">Sending %d photos</item>
+    </plurals>
+</resources>
