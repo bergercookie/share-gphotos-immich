@@ -79,15 +79,20 @@ void main() {
     expect(s.app.pairs.single.googleId, s.cloud.googleAlbums.keys.single);
   });
 
-  testWidgets('photos from the gallery go to Immich, then Google Photos opens', (tester) async {
+  testWidgets('photos for an existing Google album are uploaded, then added by the owner', (tester) async {
     final s = await open(tester, prepare: (c) => c.immichAlbum('Family'), arrange: (s) => s.pair('Family'));
     s.phone.shared.add([s.phone.photo('a.jpg')]);
     await s.settle();
     expect(find.text('Share 1 photo'), findsOneWidget);
     await s.tap(find.text('Share 1 photo'));
+    expect(s.phone.handedOff, isEmpty, reason: 'Google Photos may have it already');
+    await s.tap(find.text('Upload 1 photo'));
     expect(s.phone.handedOff.single.single, endsWith('a.jpg'));
+    await s.tap(find.text('Open Google Photos'));
+    expect(s.phone.opened, 1);
+    expect(s.app.library.items.single.waiting, isTrue, reason: 'only the owner knows when it is in the album');
     expect(s.cloud.immichAlbums.values.single.assets, hasLength(1));
-    await s.tap(find.text('Yes, they are in'));
+    await s.tap(find.text('They are in the album'));
     expect(s.app.library.items.single.google.state, DeliveryState.done);
   });
 
@@ -111,6 +116,7 @@ void main() {
     s.phone.shared.add([s.phone.photo('a.jpg')]);
     await s.settle();
     await s.tap(find.text('Share 1 photo'));
+    await s.tap(find.text('Upload 1 photo'));
     expect(find.text('Google Photos is not installed on this phone.'), findsOneWidget);
     expect(s.app.library.items.single.waiting, isTrue);
   });

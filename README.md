@@ -14,16 +14,18 @@ The photos go to Immich right away. What happens on the Google side depends on t
 
 | Google Photos album | What you do | Setup |
 | --- | --- | --- |
-| **One you already have** | Google Photos opens with the photos. You pick the album and come back | None |
+| **One you already have** | You add the photos to the album yourself in Google Photos. The app takes you there and keeps track of what is missing | None |
 | **One this app creates** | Nothing, the app fills it | [Once, in Google Cloud](docs/google-photos.md) |
 
-Google does not let any app add photos to an album that the app did not create, or list such albums. That is why existing albums need the extra tap.
+Google does not let any app add photos to an album that the app did not create, or list such albums. Sharing to Google Photos only uploads to the library, not to an album. That is why existing albums need these steps.
+
+To have an existing album fill itself from now on, let the app create a new one, then add the old album's photos to it once in Google Photos.
 
 Photos that reach a paired Immich album another way are found when you open the app. They then go to Google Photos as well, or wait for you to add them.
 
 ### Limits
 
-- Nothing goes from Google Photos to Immich. Google only shows an app the photos it uploaded itself.
+- Photos that someone adds directly in Google Photos do not reach Immich. Google hides every photo from the app that the app did not upload. Share such photos from Google Photos to this app instead.
 - Deleting a photo on one side does not delete it on the other.
 - Android may remove the location from photos that are shared from another app. Photos the Immich app backed up keep it.
 - Immich 1.138 or newer is needed.

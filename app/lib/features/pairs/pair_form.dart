@@ -223,7 +223,7 @@ class _PairFormState extends State<PairForm> {
     return [
       ChoiceRow(
         title: 'An album I already have',
-        detail: 'Google lets no app add to it. So after you share, Google Photos opens on your phone and you pick the album.',
+        detail: 'Google lets no app add to it. After each share, you add the photos to it yourself in Google Photos.',
         selected: _google == _Google.existing,
         onTap: () => choose(_Google.existing),
       ),
@@ -236,14 +236,15 @@ class _PairFormState extends State<PairForm> {
           controller: _googleUrl,
           hint: 'https://photos.app.goo.gl/…',
           keyboard: TextInputType.url,
-          help: 'Lets you open the album from here.',
+          help: 'Takes you straight to the album when you add photos.',
         ),
         const SizedBox(height: Space.m),
       ],
       const SizedBox(height: Space.s),
       ChoiceRow(
         title: 'A new album that fills itself',
-        detail: 'This app creates it and adds every photo for you. Google asks for a one-time setup.',
+        detail:
+            'This app creates it and adds every photo for you, with nothing to tap. Google asks for a one-time setup.',
         selected: _google == _Google.create,
         onTap: () => choose(_Google.create),
       ),

@@ -298,6 +298,13 @@ class FakePhone implements Phone {
     return googleInstalled;
   }
 
+  int opened = 0;
+  @override
+  Future<bool> openGooglePhotos() async {
+    if (googleInstalled) opened++;
+    return googleInstalled;
+  }
+
   @override
   Future<void> connectGoogle() async {
     if (!googleAccess) throw const Failure('Google Photos was not connected');

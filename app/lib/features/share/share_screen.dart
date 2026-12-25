@@ -48,7 +48,7 @@ class _ShareScreenState extends State<ShareScreen> {
     setState(() => _picking = false);
     final byHand = chosen.where((p) => p.handoff).toList();
     // With several albums to pick by hand, the activity page lists them.
-    context.go(byHand.length == 1 ? '/pairs/${byHand.single.id}/hand-over?now=1' : '/activity');
+    context.go(byHand.length == 1 ? '/pairs/${byHand.single.id}/hand-over' : '/activity');
   }
 
   @override

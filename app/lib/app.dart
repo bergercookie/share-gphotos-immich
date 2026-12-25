@@ -96,9 +96,7 @@ class _MainAppState extends State<MainApp> {
           routes: [
             page('/pairs', (_) => const PairsScreen(), [
               page('new', (_) => const NewPairScreen()),
-              page(':id', (s) => PairScreen(id: id(s)), [
-                page('hand-over', (s) => HandOverScreen(id: id(s), openNow: s.uri.queryParameters['now'] == '1')),
-              ]),
+              page(':id', (s) => PairScreen(id: id(s)), [page('hand-over', (s) => HandOverScreen(id: id(s)))]),
             ]),
             page('/share', (_) => const ShareScreen()),
             page('/activity', (_) => const ActivityScreen()),

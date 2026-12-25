@@ -107,6 +107,11 @@ class MainActivity : FlutterFragmentActivity() {
                         result.error("space", "There is not enough free space", null)
                     }
                 "handOff" -> handOff(call.arguments<List<String>>().orEmpty(), result)
+                "openGooglePhotos" -> {
+                    val launch = packageManager.getLaunchIntentForPackage(GOOGLE_PHOTOS)
+                    launch?.let(::startActivity)
+                    result.success(launch != null)
+                }
                 "connectGoogle" -> requestAccess(ask = true, result)
                 "googleToken" -> requestAccess(ask = false, result)
                 "forgetGoogleToken" ->

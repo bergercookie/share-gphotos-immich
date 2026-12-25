@@ -49,6 +49,9 @@ abstract class Phone implements GoogleAccess {
   /// The fingerprint that Google knows this build by.
   Future<String> fingerprint();
 
+  /// Opens the Google Photos app. False when it is not installed.
+  Future<bool> openGooglePhotos();
+
   /// Asks to show the progress of uploads. Android asks only once or twice.
   Future<void> allowNotifications();
 
@@ -111,6 +114,8 @@ class AndroidPhone implements Phone {
   Future<void> forgetGoogleToken(String token) => _invoke('forgetGoogleToken', token);
   @override
   Future<String> fingerprint() => _invoke('fingerprint');
+  @override
+  Future<bool> openGooglePhotos() => _invoke('openGooglePhotos');
   @override
   Future<void> allowNotifications() => _invoke('allowNotifications');
   @override
