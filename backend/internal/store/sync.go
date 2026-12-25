@@ -237,6 +237,18 @@ func (s *Store) Item(ctx context.Context, id int64) (Item, error) {
 	return out[0], nil
 }
 
+// ItemByFile returns the item for a file in a pair.
+func (s *Store) ItemByFile(ctx context.Context, linkID int64, sha1 string) (Item, error) {
+	out, err := s.items(ctx, "WHERE i.link_id = ? AND i.sha1 = ?", linkID, sha1)
+	if err == nil && len(out) == 0 {
+		return Item{}, ErrNotFound
+	}
+	if err != nil {
+		return Item{}, err
+	}
+	return out[0], nil
+}
+
 // Activity returns items newest first, starting below the given ID. State may
 // be "pending", "failed" or empty for all.
 func (s *Store) Activity(ctx context.Context, before int64, state string, limit int) ([]Item, error) {

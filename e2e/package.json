@@ -1,0 +1,7 @@
+{
+  "name": "twofold-e2e",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "e2e": "playwright test", "screenshots": "playwright test --config screenshots.config.js" },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}

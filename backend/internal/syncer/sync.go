@@ -51,34 +51,41 @@ func (e *Engine) Receive(r io.Reader) (in Incoming, err error) {
 	return in, f.Close()
 }
 
-// Queue accepts a received file for delivery to both sides of each pair.
-func (e *Engine) Queue(ctx context.Context, in Incoming, name string, taken time.Time, linkIDs []int64) error {
+// Queue accepts a received file for delivery to both sides of each pair. It
+// returns the item for each pair, in the same order.
+func (e *Engine) Queue(ctx context.Context, in Incoming, name string, taken time.Time, linkIDs []int64) ([]store.Item, error) {
 	e.files.Lock()
 	defer e.files.Unlock()
 	if err := os.Rename(in.path, e.filePath(in.SHA1)); err != nil {
-		return err
+		return nil, err
 	}
 	now := time.Now()
+	items := make([]store.Item, 0, len(linkIDs))
 	for _, id := range linkIDs {
 		link, err := e.store.Link(ctx, id)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		added, err := e.store.AddItem(ctx, store.Item{
 			LinkID: id, SHA1: in.SHA1, Name: name, MIME: media.Type(name), Size: in.Size, TakenAt: taken, Source: "share", CreatedAt: now,
 			Immich: store.Delivery{State: store.Pending}, Google: store.Delivery{State: link.GoogleState()},
 		})
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if !added {
 			if err := e.store.Requeue(ctx, id, in.SHA1, now); err != nil {
-				return err
+				return nil, err
 			}
 		}
+		it, err := e.store.ItemByFile(ctx, id, in.SHA1)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, it)
 	}
 	e.poke()
-	return nil
+	return items, nil
 }
 
 // Sync asks for a comparison of a pair soon. It reports false when the queue

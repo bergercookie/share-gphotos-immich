@@ -583,11 +583,12 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request) error {
 		in.Discard()
 		return fail(http.StatusBadRequest, "empty", "The file is empty")
 	}
-	if err := s.Engine.Queue(r.Context(), in, name, taken, links); err != nil {
+	items, err := s.Engine.Queue(r.Context(), in, name, taken, links)
+	if err != nil {
 		in.Discard()
 		return err
 	}
-	w.WriteHeader(http.StatusAccepted)
+	writeJSON(w, http.StatusAccepted, viewItems(items))
 	return nil
 }
 

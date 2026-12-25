@@ -113,7 +113,7 @@ func (s *Server) securityHeaders(next http.Handler) http.Handler {
 	// Flutter compiles CanvasKit from WebAssembly, writes inline styles, and
 	// loads images through blobs. Everything comes from this server.
 	const csp = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; " +
-		"img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; " +
+		"img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; " +
 		"base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()

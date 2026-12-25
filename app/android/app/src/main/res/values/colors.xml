@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copies of tokens in lib/theme/tokens.dart, for the moments before Flutter draws. -->
+    <color name="icon_background">#0B3558</color>
+    <color name="board">#DEE6EA</color>
+</resources>
