@@ -1,0 +1,13 @@
+# Secrets and local configuration
+.env
+*.jks
+*.keystore
+*.p12
+key.properties
+*.key
+
+# Build output
+/dist/
+.DS_Store
+.idea/
+.vscode/
