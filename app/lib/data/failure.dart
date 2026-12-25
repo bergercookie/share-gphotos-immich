@@ -36,7 +36,7 @@ class Failure implements Exception {
 }
 
 /// Sends a request without following redirects, which could carry the key to
-/// another server. Error answers become a [Failure].
+/// another address. Error answers become a [Failure].
 Future<http.StreamedResponse> send(
   http.Client client,
   String service,

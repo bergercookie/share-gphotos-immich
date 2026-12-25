@@ -87,7 +87,7 @@ class ImmichAsset {
   }
 }
 
-/// Talks to an Immich server.
+/// Talks to Immich.
 class Immich {
   Immich(this._client, this.base, this._key, {this.major = 0});
 
@@ -95,7 +95,7 @@ class Immich {
   final Uri base;
   final String _key;
 
-  /// The server's main version, which decides how some requests look.
+  /// The main version of Immich, which decides how some requests look.
   int major;
 
   Uri _url(String path, [Map<String, String>? query]) =>
@@ -164,7 +164,7 @@ class Immich {
       final have = (k['permissions'] as List).toSet();
       return have.contains('all') ? const [] : immichPermissions.where((p) => !have.contains(p)).toList();
     } on Failure catch (e) {
-      // Older servers cannot tell. A missing right then shows up on use.
+      // Older versions cannot tell. A missing right then shows up on use.
       if (e.kind == FailureKind.missing || e.kind == FailureKind.permanent) return const [];
       rethrow;
     }
@@ -179,7 +179,7 @@ class Immich {
   Future<ImmichAlbum> createAlbum(String name) async =>
       ImmichAlbum(await _call('POST', '/albums', {'albumName': name}));
 
-  /// All photos of an album. The search is used because newer servers no
+  /// All photos of an album. The search is used because newer versions no
   /// longer list photos with the album.
   Stream<List<ImmichAsset>> albumAssets(String albumId) async* {
     final modern = major >= 4;

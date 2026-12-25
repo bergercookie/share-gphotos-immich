@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../test/screen.dart';
 
 const _out = 'build/screenshots';
-const _sizes = {'phone': Size(390, 844), 'desktop': Size(1360, 860)};
+const _sizes = {'phone': Size(390, 844), 'tablet': Size(1360, 860)};
 
 /// A made-up mountain view.
 Future<List<int>> _landscape(int seed) async {

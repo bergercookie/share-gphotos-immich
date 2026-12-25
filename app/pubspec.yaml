@@ -43,8 +43,3 @@ flutter:
     - family: Noto Emoji
       fonts:
         - asset: assets/fonts/NotoEmoji-Medium.ttf
-    # The web engine downloads Roboto from Google unless a family of that name
-    # is bundled, so give it one.
-    - family: Roboto
-      fonts:
-        - asset: assets/fonts/Commissioner-Regular.ttf

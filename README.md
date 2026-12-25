@@ -2,7 +2,7 @@
 
 An Android app that shares photos to a Google Photos album and an Immich album at the same time.
 
-It runs entirely on your phone. There is no server to host: the app talks straight to your Immich and to Google.
+It runs entirely on your phone and talks straight to your Immich and to Google.
 
 ## How it works
 
